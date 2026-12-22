@@ -29,8 +29,8 @@ if (typeof data !== "object" || data === null || !("bounties" in data)) {
   throw new Error("BOUNTY.json needs a bounties list");
 }
 const bounties = (data as { bounties: unknown }).bounties;
-if (!Array.isArray(bounties) || bounties.length === 0) {
-  throw new Error("bounties must be a non-empty list");
+if (!Array.isArray(bounties) || bounties.length !== 2) {
+  throw new Error("bounties must name exactly the two sponsors");
 }
 
 const PREFIX = "https://make.fun/bounty/";
